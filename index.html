@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- aio-track:start (올인원 자료 페이지 추적 v1 2026-12-08: GA4 G-D3Z0P8VQ6G + 메타 픽셀 + 홈페이지·라이브클래스·예약 링크 꼬리표) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-D3Z0P8VQ6G"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){
+var PIXEL=true;
+var h=location.hostname,seg=location.pathname.split('/').filter(Boolean);
+var SITE=/allinoneedu\.net$/.test(h)?h.split('.')[0]:(/github\.io$/.test(h)&&seg.length?seg[0]:h.split('.')[0]);
+SITE=(SITE||'site').toLowerCase().replace(/[^a-z0-9]+/g,'_');
+var TEACH=/^(areum|decision|goeun|hyuncheol|jasmine|kyunghee|pentakill|saerom|seokhoon|sujung|yongsik|yunju)$/.test(SITE);
+var pp=seg.slice(/github\.io$/.test(h)?1:0).join('_').replace(/\.html?$/,'');
+var PAGE=(pp||'home').toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,40);
+var q=new URLSearchParams(location.search),IN='direct';
+try{if(q.get('utm_source')){sessionStorage.setItem('aio_in',q.get('utm_source'));}IN=sessionStorage.getItem('aio_in')||'';}catch(e){IN=q.get('utm_source')||'';}
+if(!IN){try{var rh=document.referrer?new URL(document.referrer).hostname:'';IN=!rh?'direct':(/allinoneedu\.net$/.test(rh)?'internal':'ref_'+rh.replace(/^www\./,'').split('.')[0]);}catch(e){IN='direct';}}
+IN=IN.toLowerCase().replace(/[^a-z0-9]+/g,'_').slice(0,30);
+gtag('js',new Date());gtag('config','G-D3Z0P8VQ6G',{site:SITE,page_key:PAGE});
+if(PIXEL){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','2283027713094000');fbq('track','PageView');}
+function camp(u){var x=u.hostname+u.pathname;
+if(/jungsi/.test(x))return 'jungsi3_2027';if(/focus40|care|managed/.test(x))return 'care_2027';if(/decision/.test(x))return 'decision_2027';
+if(/consult/.test(x))return 'consult';if(/whattime/.test(x))return 'consult';if(/liveklass/.test(x))return 'ebook_free';return 'lead_'+SITE;}
+function target(u){var x=u.hostname;return /^(www\.)?allinoneedu\.net$/.test(x)||/liveklass\.com$/.test(x)||/whattime\.co\.kr$/.test(x);}
+function deco(a){try{var u=new URL(a.getAttribute('href'),location.href);if(!/^https?:$/.test(u.protocol)||!target(u))return;
+if(!u.searchParams.get('utm_source')){u.searchParams.set('utm_source',SITE);u.searchParams.set('utm_medium',TEACH?'teacher_page':'lead_page');u.searchParams.set('utm_campaign',camp(u));}
+if(!u.searchParams.get('utm_content'))u.searchParams.set('utm_content',PAGE+'__'+IN);a.href=u.toString();}catch(e){}}
+function all(){var L=document.querySelectorAll('a[href]');for(var i=0;i<L.length;i++)deco(L[i]);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+document.addEventListener('click',function(ev){var a=ev.target&&ev.target.closest?ev.target.closest('a[href]'):null;if(!a)return;deco(a);
+try{var u=new URL(a.href,location.href),x=u.hostname+u.pathname,t='other';
+if(/\.pdf$/i.test(u.pathname)||a.hasAttribute('download'))t='pdf';else if(/kakao/.test(u.hostname))t='kakao';
+else if(/whattime|consult/.test(x))t='consult';else if(/jungsi|focus40|care|decision|payment/.test(x)&&/^(www\.)?allinoneedu\.net$/.test(u.hostname))t='program';
+else if(/liveklass/.test(u.hostname))t='liveklass';else if(/^(www\.)?allinoneedu\.net$/.test(u.hostname))t='homepage';else if(/allinoneedu\.net$/.test(u.hostname))t='other_page';
+if(t==='other'&&u.hostname===location.hostname)return;
+gtag('event','cta_click',{cta_type:t,site:SITE,page_key:PAGE,link_domain:u.hostname,link_url:u.origin+u.pathname,link_text:(a.innerText||'').trim().slice(0,60),in_source:IN});
+if(PIXEL&&window.fbq){if(t==='pdf')fbq('track','Lead',{content_name:SITE+'_'+PAGE});else if(t==='kakao')fbq('trackCustom','KakaoChannelAdd',{site:SITE});else if(t==='consult'||t==='program')fbq('trackCustom','ConsultationCTA',{site:SITE,cta:t});}}catch(e){}},true);
+})();
+</script>
+<!-- aio-track:end -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>올인원에듀 오시는 길</title><meta name="description" content="방문하실 장소를 고르면 길 안내 영상이 나옵니다."><meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="올인원에듀"><meta property="og:title" content="올인원에듀 오시는 길"><meta property="og:description" content="방문하실 장소를 고르면 길 안내 영상이 나옵니다.">
+<meta property="og:url" content="https://way.allinoneedu.net/"><meta property="og:image" content="https://way.allinoneedu.net/img/mapo-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="canonical" href="https://way.allinoneedu.net/"><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"><style>*{box-sizing:border-box;margin:0}html{-webkit-text-size-adjust:100%}
+body{font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif;color:#071D2B;background:#fff;font-size:17px;line-height:1.7;letter-spacing:-.01em;word-break:keep-all}
+a{color:#2B5A91}img{max-width:100%;display:block}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #4D86C6;outline-offset:2px}
+.top{padding:14px 20px;border-bottom:1px solid #E1E4E6}.top a{display:inline-flex;align-items:center;min-height:44px}.top img{height:34px;width:auto}
+main{max-width:1160px;margin:0 auto;padding:32px 20px 48px}
+h1{font-size:34px;line-height:1.3;font-weight:800;letter-spacing:-.02em}h2{font-size:20px;line-height:1.35;font-weight:600;letter-spacing:-.02em;margin-bottom:12px}
+.lead{margin-top:12px;color:#4F6372}.lead b{color:#2B5A91;font-weight:600}
+.vid{position:relative;background:#071D2B;border-radius:8px;overflow:hidden;aspect-ratio:9/16;max-height:82vh;margin:24px auto 0;max-width:calc(82vh*9/16)}
+.vid video{width:100%;height:100%;display:block;object-fit:contain}
+.play{position:absolute;inset:0;border:0;background:none;display:flex;align-items:center;justify-content:center;width:100%}
+.play span{display:flex;align-items:center;background:#2B5A91;color:#fff;font-weight:600;font-size:17px;min-height:56px;padding:0 24px 0 52px;border-radius:8px}
+.play i{position:relative}.play i:after{content:"";position:absolute;left:24px;top:-9px;border:solid transparent;border-width:9px 0 9px 15px;border-left-color:#fff}
+.vid.on .play{display:none}
+.btns{display:grid;gap:8px;margin-top:24px}.b1,.b2{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:8px;font-weight:600;text-decoration:none;font-size:17px;padding:0 16px}
+.b1{background:#2B5A91;color:#fff}.b2{border:1px solid #071D2B;color:#071D2B;background:#fff}
+dl{margin-top:24px;border-top:1px solid #E1E4E6}dl div{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid #E1E4E6}dt{flex:0 0 44px;color:#5F707C}dd{margin:0;flex:1}
+.copy{display:block;margin-top:8px;background:#F1F3F5;border:0;border-radius:8px;min-height:44px;padding:0 16px;font-size:16px;font-weight:600}
+section,nav{margin-top:32px}ol{list-style:none;padding:0;counter-reset:n}li{counter-increment:n}
+ol li{position:relative;padding:0 0 20px 44px}ol li:before{content:counter(n);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:50%;background:#071D2B;color:#fff;font-weight:600;font-size:16px;display:grid;place-items:center;line-height:1}
+ol li.end:before{content:"도착";width:auto;border-radius:8px;padding:0 5px;left:-4px;font-size:14px;background:#2B5A91}
+ol b{display:block;font-weight:600}ol span{color:#4F6372;font-size:16px}
+.map{border:1px solid #E1E4E6;border-radius:8px}
+nav a{display:flex;align-items:center;min-height:52px;border-top:1px solid #E1E4E6;text-decoration:none;color:#071D2B}
+footer{border-top:1px solid #E1E4E6;padding:24px 20px 40px;text-align:center;color:#4F6372;font-size:16px}footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:600;font-size:20px}.s{font-size:14px;color:#5F707C;margin-top:8px}
+.cards{list-style:none;padding:0;margin-top:24px;display:grid;gap:32px}.cards a{display:block;text-decoration:none;color:#071D2B}.cards img{border-radius:8px;border:1px solid #E1E4E6;height:auto}.cards b{display:block;font-size:20px;font-weight:600;margin-top:12px}.cards span{color:#4F6372;font-size:16px}
+.emb{background:transparent}.emb .vid{margin-top:0;max-height:none;max-width:420px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.tabs button{min-height:52px;border:1px solid #C9D0D5;background:#fff;border-radius:8px;font-size:16px;font-weight:600;padding:4px 8px;line-height:1.35}.tabs [aria-selected=true]{background:#071D2B;border-color:#071D2B;color:#fff}
+.el{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 16px;padding-top:8px;font-size:16px}.el a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(min-width:620px){.emb .vid{aspect-ratio:16/9;max-width:none}.tabs{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:900px){h1{font-size:56px;line-height:1.25}h2{font-size:22px}main{padding:56px 40px 80px}.hub .cards{grid-template-columns:1fr 1fr;gap:40px 32px}
+.one .vid{aspect-ratio:16/9;max-width:none;max-height:none;margin-top:32px}.one .info{max-width:680px;margin:0 auto}.btns{grid-template-columns:1fr 1fr}}
+@media print{.vid,.btns,nav,.copy{display:none}}
+</style>
+</head>
+<body><header class="top"><a href="/" aria-label="오시는 길 처음으로"><img src="/img/logo.png" alt="올인원에듀" height="34"></a></header><main class="hub"><h1>오시는 길</h1><p class="lead">방문하실 장소를 눌러 주세요.<br>역에서 문 앞까지 영상으로 보여드려요.</p><ul class="cards"><li><a href="/yeongu/"><img src="/img/yeongu-h.jpg" alt="" loading="lazy" width="1280" height="720"><b>올인원에듀 연구센터</b><span>광흥창역 6번 출구<br>걸어서 약 4분</span></a></li><li><a href="/mapo/"><img src="/img/mapo-h.jpg" alt="" loading="lazy" width="1280" height="720"><b>올인원에듀 마포센터</b><span>대흥역 2번 출구<br>걸어서 약 2분</span></a></li><li><a href="/quantum/"><img src="/img/quantum-h.jpg" alt="" loading="lazy" width="1280" height="720"><b>대치동 퀀텀에듀</b><span>한티역 2번 출구<br>걸어서 약 15분</span></a></li><li><a href="/penta/"><img src="/img/penta-h.jpg" alt="" loading="lazy" width="1280" height="720"><b>대치동 펜타스튜디오</b><span>선릉역 1번 출구 · 한티역 1번 출구<br>걸어서 약 15분</span></a></li></ul></main><footer><p>길을 찾기 어려우시면 올인원에듀 대표전화로 연락해 주세요.</p><p><a href="tel:07076669507">070-7666-9507</a></p><p class="s">안내 음성은 AI로 만든 목소리입니다(본인 동의). 지도 데이터 © OpenStreetMap</p></footer></body></html>
